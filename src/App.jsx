@@ -66,7 +66,38 @@ const SIZE_TABS = [
   {id:'Gift Packs',   label:'Gift Packs',     emoji:'🎁', color:'#7c5cfc'},
   {id:'ASN',          label:'ASN',            emoji:'🚚', color:'#00bcd4'},
   {id:'ASN_DELIVERED',label:'Recently Delivered',emoji:'✅', color:'#00e676'},
+  {id:'NOV_B2B',      label:'Nov B2B DRR',    emoji:'📊', color:'#f5a623'},
 ];
+
+// November B2B actual sales DRR (units ÷ 30)
+const NOV_B2B_DRR = {
+  "7_Deadly_Scents_Combo":                       {totalDRR:6.60,  drrGGN:4.33,  drrBHW:2.23,  drrBLR:0.03},
+  "AM_PM_EDP_40ml":                              {totalDRR:0.67,  drrGGN:0.17,  drrBHW:0.50,  drrBLR:0.00},
+  "Alpha_Collection":                            {totalDRR:2.20,  drrGGN:0.43,  drrBHW:1.67,  drrBLR:0.10},
+  "Aura_30ml_Pack_of_3":                         {totalDRR:10.13, drrGGN:0.00,  drrBHW:10.13, drrBLR:0.00},
+  "Midnight_Mirage":                             {totalDRR:3.10,  drrGGN:3.07,  drrBHW:0.03,  drrBLR:0.00},
+  "VILLAIN_REBEL_PERFUME_COMBO_20ML_PACK_OF_4":  {totalDRR:15.77, drrGGN:6.83,  drrBHW:8.30,  drrBLR:0.63},
+  "Villain_ClassicEDP_100ml":                    {totalDRR:381.43,drrGGN:133.97,drrBHW:186.40,drrBLR:61.07},
+  "Villain_DesireEDP_100ml":                     {totalDRR:22.03, drrGGN:10.00, drrBHW:5.13,  drrBLR:6.90},
+  "Villain_EDP_20ml":                            {totalDRR:16.90, drrGGN:13.43, drrBHW:3.37,  drrBLR:0.10},
+  "Villain_Exotic_Oud_50ml":                     {totalDRR:60.90, drrGGN:59.57, drrBHW:0.97,  drrBLR:0.37},
+  "Villain_Gold_RevolverEDP_100ml":              {totalDRR:13.50, drrGGN:0.07,  drrBHW:13.43, drrBLR:0.00},
+  "Villain_Heist_Combo_XL":                      {totalDRR:1.90,  drrGGN:1.13,  drrBHW:0.50,  drrBLR:0.27},
+  "Villain_Hurricane_Hydra_50ml":                {totalDRR:385.87,drrGGN:117.63,drrBHW:266.90,drrBLR:1.33},
+  "Villain_HydraEDP_100ml":                      {totalDRR:58.10, drrGGN:26.83, drrBHW:11.43, drrBLR:19.83},
+  "Villain_HydraEDP_20ml":                       {totalDRR:9.33,  drrGGN:4.97,  drrBHW:3.33,  drrBLR:1.03},
+  "Villain_Legacy_Classic_50ml":                 {totalDRR:310.00,drrGGN:178.83,drrBHW:124.57,drrBLR:6.60},
+  "Villain_OudEDP_100ml":                        {totalDRR:71.63, drrGGN:10.07, drrBHW:54.97, drrBLR:6.60},
+  "Villain_OudEDP_20ml":                         {totalDRR:13.10, drrGGN:13.10, drrBHW:0.00,  drrBLR:0.00},
+  "Villain_Party_Combo_XL":                      {totalDRR:4.13,  drrGGN:0.87,  drrBHW:3.27,  drrBLR:0.00},
+  "Villain_SnakeEDP_100ml":                      {totalDRR:47.87, drrGGN:17.30, drrBHW:22.60, drrBLR:7.97},
+  "Villain_SnakeEDP_20ml":                       {totalDRR:7.10,  drrGGN:7.10,  drrBHW:0.00,  drrBLR:0.00},
+  "Villain_Unstoppable_Mischief_50ml":           {totalDRR:74.80, drrGGN:7.90,  drrBHW:66.63, drrBLR:0.27},
+  "Villain_Voltage_Eau_De_Parfum_100_ml":        {totalDRR:3.43,  drrGGN:0.87,  drrBHW:1.40,  drrBLR:1.17},
+  "Partycombo_Mini":                             {totalDRR:2.50,  drrGGN:1.10,  drrBHW:0.90,  drrBLR:0.50},
+  "Smoked_Oud_EDP_100ml":                        {totalDRR:1.40,  drrGGN:0.10,  drrBHW:1.20,  drrBLR:0.10},
+  "Villain_On_The_Rocks_Eau_De_Parfum_100ml":    {totalDRR:2.03,  drrGGN:1.17,  drrBHW:0.57,  drrBLR:0.30},
+};
 
 export default function App() {
   const [data, setData]           = useState({b2b:[],b2c:[],asn:[],asnDelivered:[]});
@@ -112,7 +143,7 @@ export default function App() {
   const tab = SIZE_TABS.find(t => t.id===sizeTab) || SIZE_TABS[0];
 
   const visibleRows = merged
-    .filter(r => sizeTab==='All'||sizeTab==='ASN'||sizeTab==='ASN_DELIVERED'||r.sizeGroup===sizeTab)
+    .filter(r => sizeTab==='All'||sizeTab==='ASN'||sizeTab==='ASN_DELIVERED'||sizeTab==='NOV_B2B'||r.sizeGroup===sizeTab)
     .filter(r => r.style.toLowerCase().includes(search.toLowerCase()))
     .sort((a,b) => {
       if (sortCol==='style') return sortDir==='asc'?a.style.localeCompare(b.style):b.style.localeCompare(a.style);
@@ -133,11 +164,19 @@ export default function App() {
   const visB2B = visibleRows.map(r=>r.b2b).filter(Boolean);
   const visB2C = visibleRows.map(r=>r.b2c).filter(Boolean);
   const b2bSOH=visB2B.reduce((s,r)=>s+r.totalSOH,0), b2cSOH=visB2C.reduce((s,r)=>s+r.totalSOH,0);
-  const b2bDRR=visB2B.reduce((s,r)=>s+r.totalDRR,0), b2cDRR=visB2C.reduce((s,r)=>s+r.totalDRR,0);
+  // For Nov tab, use Nov B2B DRR lookup for totals; fall back to live DRR otherwise
+  const b2bDRR=isNovTab
+    ? visibleRows.reduce((s,r)=>{ const nd=NOV_B2B_DRR[r.style]; return s+(nd?nd.totalDRR:(r.b2b?.totalDRR||0)); },0)
+    : visB2B.reduce((s,r)=>s+r.totalDRR,0);
+  const b2cDRR=visB2C.reduce((s,r)=>s+r.totalDRR,0);
   const b2bDOC=b2bDRR>0?b2bSOH/b2bDRR:null, b2cDOC=b2cDRR>0?b2cSOH/b2cDRR:null;
   const subCombSOH=b2bSOH+b2cSOH, subCombDRR=b2bDRR+b2cDRR;
   const subCombDOC=subCombDRR>0?subCombSOH/subCombDRR:null;
-  const subProjDRR=visibleRows.reduce((s,r)=>{const d=(r.b2b?.totalDRR||0)+(r.b2c?.totalDRR||0);return s+d*(r.sizeGroup==='50ml'?1.30:1.15);},0);
+  const subProjDRR=visibleRows.reduce((s,r)=>{
+    const bDrr=isNovTab?(NOV_B2B_DRR[r.style]?.totalDRR||r.b2b?.totalDRR||0):(r.b2b?.totalDRR||0);
+    const d=bDrr+(r.b2c?.totalDRR||0);
+    return s+d*(r.sizeGroup==='50ml'?1.30:1.15);
+  },0);
   const subFDOC=subProjDRR>0?subCombSOH/subProjDRR:null;
   const critCnt=merged.filter(r=>(r.b2b?.totalDOC>0&&r.b2b?.totalDOC<=15)||(r.b2c?.totalDOC>0&&r.b2c?.totalDOC<=15)).length;
   const stockCnt=merged.filter(r=>!r.b2b?.totalSOH&&!r.b2c?.totalSOH).length;
@@ -188,12 +227,12 @@ export default function App() {
     </th>
   );
   const STH = ({label,col,left}) => (
-    <th onClick={()=>toggleSort(col)} style={{padding:'10px 12px',textAlign:'left',color:sortCol===col?tab.color:MUTED,cursor:'pointer',userSelect:'none',fontFamily:MONO,fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',whiteSpace:'nowrap',borderBottom:`1px solid ${BORDER2}`,borderRight:`1px solid ${BORDER2}`,background:BG2,position:'sticky',top:22,left,zIndex:3,fontWeight:400}}>
+    <th onClick={()=>toggleSort(col)} style={{padding:'10px 12px',textAlign:'left',color:sortCol===col?tab.color:MUTED,cursor:'pointer',userSelect:'none',fontFamily:MONO,fontSize:9,letterSpacing:'0.1em',textTransform:'uppercase',whiteSpace:'nowrap',borderBottom:`1px solid ${BORDER2}`,borderRight:'1px solid rgba(255,255,255,0.06)',background:BG2,position:'sticky',top:22,left,zIndex:3,fontWeight:400}}>
       {label}{sortCol===col?(sortDir==='asc'?' ↑':' ↓'):''}
     </th>
   );
   const GH = ({label,cols,color,leftBorder}) => (
-    <th colSpan={cols} style={{padding:'5px 10px',textAlign:'center',fontFamily:MONO,fontSize:9,letterSpacing:'0.12em',textTransform:'uppercase',color,borderBottom:`1px solid ${color}55`,background:BG,position:'sticky',top:0,zIndex:2,whiteSpace:'nowrap',borderLeft:leftBorder?`1px solid ${BORDER2}`:'none'}}>
+    <th colSpan={cols} style={{padding:'5px 10px',textAlign:'center',fontFamily:MONO,fontSize:9,letterSpacing:'0.12em',textTransform:'uppercase',color,borderBottom:`1px solid ${color}55`,background:BG,position:'sticky',top:0,zIndex:2,whiteSpace:'nowrap',borderLeft:leftBorder?'1px solid rgba(255,255,255,0.06)':'none'}}>
       {label}
     </th>
   );
@@ -294,6 +333,7 @@ export default function App() {
   );
 
   const isASNTab = sizeTab==='ASN'||sizeTab==='ASN_DELIVERED';
+  const isNovTab = sizeTab==='NOV_B2B';
 
   return (
     <div style={{height:'100vh',background:BG,color:TEXT,fontFamily:FONT,display:'flex',flexDirection:'column',overflow:'hidden'}}>
@@ -311,7 +351,7 @@ export default function App() {
         {/* Tabs */}
         <div style={{display:'flex',gap:2}}>
           {SIZE_TABS.map(t=>{
-            const count=t.id==='All'?merged.length:t.id==='ASN'?data.asn.length:t.id==='ASN_DELIVERED'?data.asnDelivered.length:merged.filter(r=>r.sizeGroup===t.id).length;
+            const count=t.id==='All'||t.id==='NOV_B2B'?merged.length:t.id==='ASN'?data.asn.length:t.id==='ASN_DELIVERED'?data.asnDelivered.length:merged.filter(r=>r.sizeGroup===t.id).length;
             return (
               <button key={t.id} onClick={()=>{setSizeTab(t.id);setSearch('');setAsnSearch('');setSortCol('b2b_totalDOC');setSortDir('asc');}}
                 style={{padding:'9px 18px',border:'none',cursor:'pointer',fontFamily:FONT,fontSize:13,fontWeight:600,borderRadius:'7px 7px 0 0',background:sizeTab===t.id?'rgba(255,255,255,0.06)':'transparent',color:sizeTab===t.id?t.color:MUTED,borderBottom:sizeTab===t.id?`2px solid ${t.color}`:'2px solid transparent',transition:'all 0.15s',display:'flex',alignItems:'center',gap:6}}>
@@ -366,6 +406,13 @@ export default function App() {
           {sizeTab==='ASN' && <AsnTable rows={data.asn} dateCol="edd" dateLabel="Expected Delivery" accentColor="#00bcd4"/>}
           {sizeTab==='ASN_DELIVERED' && <AsnTable rows={data.asnDelivered} dateCol="actualDate" dateLabel="Actual Delivery Date" accentColor="#00e676"/>}
 
+          {/* Nov B2B banner */}
+          {isNovTab && (
+            <div style={{margin:'0 20px 8px',padding:'7px 14px',background:'rgba(245,166,35,0.08)',border:'1px solid rgba(245,166,35,0.25)',borderRadius:7,fontSize:11,color:'#f5a623',fontFamily:MONO,flexShrink:0}}>
+              📊 B2B DRR overridden with <b>November 2024 actuals</b> (units ÷ 30). SOH and B2C data live from Google Sheets.
+            </div>
+          )}
+
           {/* Inventory table */}
           {!isASNTab && (
             <div style={{flex:1,overflow:'auto',padding:'0 20px 0'}}>
@@ -399,13 +446,22 @@ export default function App() {
                     const PS=(d,soh)=>{const s=docPillStyle(d,soh);if(soh===0)return <span style={{background:s.bg,color:s.color,border:s.border,borderRadius:5,padding:'2px 8px',fontSize:9,fontFamily:MONO,fontWeight:700,letterSpacing:'0.06em'}}>0d</span>;return d?<span style={{background:s.bg,color:s.color,border:s.border,borderRadius:5,padding:'2px 8px',fontSize:9,fontFamily:MONO,fontWeight:700,letterSpacing:'0.06em'}}>{Math.round(d)+'d'}</span>:<span style={{color:MUTED}}>—</span>;};
                     const sbg='rgba(255,255,255,0.04)';
                     const sB2BSOH=visB2B.reduce((s,r)=>s+r.totalSOH,0),sB2CSOH=visB2C.reduce((s,r)=>s+r.totalSOH,0);
-                    const sB2BDRR=visB2B.reduce((s,r)=>s+r.totalDRR,0),sB2CDRR=visB2C.reduce((s,r)=>s+r.totalDRR,0);
+                    // Nov tab: aggregate DRR from lookup; per-WH DRR also from lookup
+                    const sB2BDRR=isNovTab
+                      ? visibleRows.reduce((s,r)=>{ const nd=NOV_B2B_DRR[r.style]; return s+(nd?nd.totalDRR:(r.b2b?.totalDRR||0)); },0)
+                      : visB2B.reduce((s,r)=>s+r.totalDRR,0);
+                    const sB2BdRGGN=isNovTab?visibleRows.reduce((s,r)=>{ const nd=NOV_B2B_DRR[r.style]; return s+(nd?nd.drrGGN:(r.b2b?.drrGGN||0)); },0):visB2B.reduce((s,r)=>s+r.drrGGN,0);
+                    const sB2BdRBHW=isNovTab?visibleRows.reduce((s,r)=>{ const nd=NOV_B2B_DRR[r.style]; return s+(nd?nd.drrBHW:(r.b2b?.drrBHW||0)); },0):visB2B.reduce((s,r)=>s+r.drrBHW,0);
+                    const sB2BdRBLR=isNovTab?visibleRows.reduce((s,r)=>{ const nd=NOV_B2B_DRR[r.style]; return s+(nd?nd.drrBLR:(r.b2b?.drrBLR||0)); },0):visB2B.reduce((s,r)=>s+r.drrBLR,0);
+                    const sB2CDRR=visB2C.reduce((s,r)=>s+r.totalDRR,0);
                     const sB2BGGN=visB2B.reduce((s,r)=>s+r.sohGGN,0),sB2BBHW=visB2B.reduce((s,r)=>s+r.sohBHW,0),sB2BBLR=visB2B.reduce((s,r)=>s+r.sohBLR,0);
                     const sB2CGGN=visB2C.reduce((s,r)=>s+r.sohGGN,0),sB2CBHW=visB2C.reduce((s,r)=>s+r.sohBHW,0),sB2CBLR=visB2C.reduce((s,r)=>s+r.sohBLR,0);
                     const sB2BDOC=sB2BDRR>0?sB2BSOH/sB2BDRR:null,sB2CDOC=sB2CDRR>0?sB2CSOH/sB2CDRR:null;
-                    const sB2BdGGN=visB2B.length?visB2B.reduce((s,r)=>s+r.docGGN,0)/visB2B.length:null,sB2BdBHW=visB2B.length?visB2B.reduce((s,r)=>s+r.docBHW,0)/visB2B.length:null,sB2BdBLR=visB2B.length?visB2B.reduce((s,r)=>s+r.docBLR,0)/visB2B.length:null;
+                    // Per-WH DOC in subtotal: use Nov DRR for GGN/BHW/BLR when on Nov tab
+                    const sB2BdGGN=sB2BGGN>0&&sB2BdRGGN>0?sB2BGGN/sB2BdRGGN:null;
+                    const sB2BdBHW=sB2BBHW>0&&sB2BdRBHW>0?sB2BBHW/sB2BdRBHW:null;
+                    const sB2BdBLR=sB2BBLR>0&&sB2BdRBLR>0?sB2BBLR/sB2BdRBLR:null;
                     const sB2CdGGN=visB2C.length?visB2C.reduce((s,r)=>s+r.docGGN,0)/visB2C.length:null,sB2CdBHW=visB2C.length?visB2C.reduce((s,r)=>s+r.docBHW,0)/visB2C.length:null,sB2CdBLR=visB2C.length?visB2C.reduce((s,r)=>s+r.docBLR,0)/visB2C.length:null;
-                    const sB2BdRGGN=visB2B.reduce((s,r)=>s+r.drrGGN,0),sB2BdRBHW=visB2B.reduce((s,r)=>s+r.drrBHW,0),sB2BdRBLR=visB2B.reduce((s,r)=>s+r.drrBLR,0);
                     const sB2CdRGGN=visB2C.reduce((s,r)=>s+r.drrGGN,0),sB2CdRBHW=visB2C.reduce((s,r)=>s+r.drrBHW,0),sB2CdRBLR=visB2C.reduce((s,r)=>s+r.drrBLR,0);
                     const td=(v,bold)=><td style={{padding:'7px 12px',textAlign:'right',color:bold?TEXT:DIM,fontFamily:MONO,fontSize:10,fontWeight:bold?700:400,background:sbg}}>{v?fmtFull(v):'—'}</td>;
                     return (
@@ -436,10 +492,26 @@ export default function App() {
                   {/* Data rows */}
                   {visibleRows.map((row,i)=>{
                     const b=row.b2b,c=row.b2c;
+                    // Nov B2B tab: override B2B DRR with November actuals, recompute DOC
+                    const novDRR = isNovTab ? (NOV_B2B_DRR[row.style] || null) : null;
+                    const bDRRtotal = novDRR ? novDRR.totalDRR : (b?.totalDRR||0);
+                    const bDRRggn   = novDRR ? novDRR.drrGGN   : (b?.drrGGN||0);
+                    const bDRRbhw   = novDRR ? novDRR.drrBHW   : (b?.drrBHW||0);
+                    const bDRRblr   = novDRR ? novDRR.drrBLR   : (b?.drrBLR||0);
+                    const bSOHtotal = b?.totalSOH||0;
+                    const bSOHggn   = b?.sohGGN||0;
+                    const bSOHbhw   = b?.sohBHW||0;
+                    const bSOHblr   = b?.sohBLR||0;
+                    const bDOCtotal = bDRRtotal>0 ? bSOHtotal/bDRRtotal : null;
+                    const bDOCggn   = bDRRggn>0   ? bSOHggn/bDRRggn     : null;
+                    const bDOCbhw   = bDRRbhw>0   ? bSOHbhw/bDRRbhw     : null;
+                    const bDOCblr   = bDRRblr>0   ? bSOHblr/bDRRblr     : null;
+
                     const sColor=SIZE_TABS.find(t=>t.id===row.sizeGroup)?.color||MUTED;
                     const isStockout=!b?.totalSOH&&!c?.totalSOH;
                     const rowBg=isStockout?'rgba(255,68,68,0.05)':i%2===0?'transparent':'rgba(255,255,255,0.01)';
-                    const combSOH=(b?.totalSOH||0)+(c?.totalSOH||0),combDRR=(b?.totalDRR||0)+(c?.totalDRR||0);
+                    const combSOH=(b?.totalSOH||0)+(c?.totalSOH||0);
+                    const combDRR=bDRRtotal+(c?.totalDRR||0);
                     const combDOC=combDRR>0?combSOH/combDRR:null;
                     const mult=row.sizeGroup==='50ml'?1.30:1.15;
                     const projDRR=combDRR*mult,fDOC=projDRR>0?combSOH/projDRR:null;
@@ -457,12 +529,12 @@ export default function App() {
                         <td style={{padding:'8px 12px',textAlign:'right',background:'rgba(255,255,255,0.02)'}}><DocPill v={combDOC} soh={combSOH}/></td>
                         <td style={{padding:'8px 12px',textAlign:'right',color:DIM,fontFamily:MONO,fontSize:11,background:'rgba(255,255,255,0.02)'}}>{projDRR?fmtFull(Math.round(projDRR)):'—'}</td>
                         <td style={{padding:'8px 12px',textAlign:'right',background:'rgba(255,255,255,0.02)',borderRight:'1px solid rgba(255,255,255,0.08)'}}><DocPill v={fDOC} soh={combSOH}/></td>
-                        {td(b?.totalSOH,true,'1px solid rgba(255,255,255,0.04)')}{td(b?.sohGGN)}{td(b?.sohBHW)}{td(b?.sohBLR)}
-                        <td style={{padding:'8px 10px',textAlign:'right',borderLeft:'1px solid rgba(255,255,255,0.04)'}}><DocPill v={b?.totalDOC} soh={b?.totalSOH||0}/></td>
-                        <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={b?.docGGN} soh={b?.sohGGN||0}/></td>
-                        <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={b?.docBHW} soh={b?.sohBHW||0}/></td>
-                        <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={b?.docBLR} soh={b?.sohBLR||0}/></td>
-                        {td(b?.totalDRR,true,'1px solid rgba(255,255,255,0.04)')}{td(b?.drrGGN)}{td(b?.drrBHW)}{td(b?.drrBLR)}
+                        {td(bSOHtotal,true,'1px solid rgba(255,255,255,0.04)')}{td(bSOHggn)}{td(bSOHbhw)}{td(bSOHblr)}
+                        <td style={{padding:'8px 10px',textAlign:'right',borderLeft:'1px solid rgba(255,255,255,0.04)'}}><DocPill v={bDOCtotal} soh={bSOHtotal}/></td>
+                        <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={bDOCggn} soh={bSOHggn}/></td>
+                        <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={bDOCbhw} soh={bSOHbhw}/></td>
+                        <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={bDOCblr} soh={bSOHblr}/></td>
+                        {td(bDRRtotal,true,'1px solid rgba(255,255,255,0.04)')}{td(bDRRggn)}{td(bDRRbhw)}{td(bDRRblr)}
                         {td(c?.totalSOH,true,'1px solid rgba(255,255,255,0.08)')}{td(c?.sohGGN)}{td(c?.sohBHW)}{td(c?.sohBLR)}
                         <td style={{padding:'8px 10px',textAlign:'right',borderLeft:'1px solid rgba(255,255,255,0.04)'}}><DocPill v={c?.totalDOC} soh={c?.totalSOH||0}/></td>
                         <td style={{padding:'8px 10px',textAlign:'right'}}><DocPill v={c?.docGGN} soh={c?.sohGGN||0}/></td>
