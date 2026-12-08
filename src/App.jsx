@@ -161,6 +161,9 @@ export default function App() {
       return sortDir==='asc'?av-bv:bv-av;
     });
 
+  const isASNTab = sizeTab==='ASN'||sizeTab==='ASN_DELIVERED';
+  const isNovTab = sizeTab==='NOV_B2B';
+
   const visB2B = visibleRows.map(r=>r.b2b).filter(Boolean);
   const visB2C = visibleRows.map(r=>r.b2c).filter(Boolean);
   const b2bSOH=visB2B.reduce((s,r)=>s+r.totalSOH,0), b2cSOH=visB2C.reduce((s,r)=>s+r.totalSOH,0);
@@ -331,9 +334,6 @@ export default function App() {
       <button onClick={fetchData} style={{background:'#e879f9',border:'none',borderRadius:8,padding:'9px 22px',color:'#fff',fontFamily:FONT,fontSize:13,fontWeight:600,cursor:'pointer'}}>Retry</button>
     </div>
   );
-
-  const isASNTab = sizeTab==='ASN'||sizeTab==='ASN_DELIVERED';
-  const isNovTab = sizeTab==='NOV_B2B';
 
   return (
     <div style={{height:'100vh',background:BG,color:TEXT,fontFamily:FONT,display:'flex',flexDirection:'column',overflow:'hidden'}}>
