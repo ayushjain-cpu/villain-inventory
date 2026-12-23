@@ -13,6 +13,8 @@ const MONO    = 'monospace';
 
 function getSizeGroup(style) {
   const s = style.toLowerCase();
+  if (s.includes('tester') || /(^|[^0-9])8\s?ml/.test(s)) return 'Testers';
+  if (/(^|[^a-z])bw([^a-z]|$)/.test(s) || s.includes('bodywash') || s.includes('body_wash') || s.includes('body wash')) return 'Body Wash';
   if (['am_pm','combo','pack_of','collection','aura_30','partycombo','heist_combo','rebel_perfume','7_deadly','party_combo'].some(k => s.includes(k))) return 'Gift Packs';
   if (s.includes('100ml')||s.includes('100 ml')||s.includes('reign')||s.includes('voltage')||s.includes('on_the_rocks')||s.includes('gold_revol')||s.includes('smoked_oud')||s.includes('white_oud')||s.includes('golden_oud')||s.includes('bukhoor')||s.includes('azure')||s.includes('midnight')||s.includes('desire')) return '100ml';
   if (s.includes('50ml')||s.includes('tempt')||s.includes('legacy')||s.includes('hurricane')||s.includes('unstoppable')||s.includes('exotic_oud')) return '50ml';
@@ -20,7 +22,7 @@ function getSizeGroup(style) {
   if (s.includes('100')) return '100ml';
   if (s.includes('50')) return '50ml';
   if (s.includes('20')) return '20ml';
-  return '100ml';
+  return 'Others';
 }
 
 function fmt(v) { if (!v||isNaN(v)||v===0) return '—'; if (v>=1000) return (v/1000).toFixed(v>=100000?0:1)+'k'; return String(Math.round(v)); }
@@ -64,7 +66,10 @@ const SIZE_TABS = [
   {id:'50ml',         label:'50ml',           emoji:'🟢', color:'#00c896'},
   {id:'20ml',         label:'20ml',           emoji:'🟡', color:'#f5a623'},
   {id:'Gift Packs',   label:'Gift Packs',     emoji:'🎁', color:'#7c5cfc'},
-  {id:'ASN',          label:'ASN',            emoji:'🚚', color:'#00bcd4'},
+  {id:'Body Wash',    label:'Body Wash',      emoji:'🧴', color:'#4fc3f7'},
+  {id:'Testers',      label:'Testers',        emoji:'🧪', color:'#ff7eb6'},
+  {id:'Others',       label:'Others',         emoji:'📁', color:'#9aa5b1'},
+  {id:'ASN',         label:'ASN',            emoji:'🚚', color:'#00bcd4'},
   {id:'ASN_DELIVERED',label:'Recently Delivered',emoji:'✅', color:'#00e676'},
   {id:'NOV_B2B',      label:'Nov B2B DRR',    emoji:'📊', color:'#f5a623'},
 ];
