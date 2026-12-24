@@ -60,6 +60,9 @@ function Card({ label, value, sub, accent }) {
   );
 }
 
+// Groups left out of the All / Nov B2B tabs so their DOC totals aren't skewed
+const EXCLUDED_FROM_ALL = ['Testers','Others'];
+
 const SIZE_TABS = [
   {id:'All',          label:'All',            emoji:'📦', color:'#e6edf3'},
   {id:'100ml',        label:'100ml',          emoji:'🟣', color:'#e879f9'},
@@ -148,7 +151,7 @@ export default function App() {
   const tab = SIZE_TABS.find(t => t.id===sizeTab) || SIZE_TABS[0];
 
   const visibleRows = merged
-    .filter(r => sizeTab==='All'||sizeTab==='ASN'||sizeTab==='ASN_DELIVERED'||sizeTab==='NOV_B2B'||r.sizeGroup===sizeTab)
+    .filter(r => (sizeTab==='All'||sizeTab==='NOV_B2B') ? !EXCLUDED_FROM_ALL.includes(r.sizeGroup) : (sizeTab==='ASN'||sizeTab==='ASN_DELIVERED'||r.sizeGroup===sizeTab))
     .filter(r => r.style.toLowerCase().includes(search.toLowerCase()))
     .sort((a,b) => {
       if (sortCol==='style') return sortDir==='asc'?a.style.localeCompare(b.style):b.style.localeCompare(a.style);
@@ -356,7 +359,7 @@ export default function App() {
         {/* Tabs */}
         <div style={{display:'flex',gap:2}}>
           {SIZE_TABS.map(t=>{
-            const count=t.id==='All'||t.id==='NOV_B2B'?merged.length:t.id==='ASN'?data.asn.length:t.id==='ASN_DELIVERED'?data.asnDelivered.length:merged.filter(r=>r.sizeGroup===t.id).length;
+            const count=t.id==='All'||t.id==='NOV_B2B'?merged.filter(r=>!EXCLUDED_FROM_ALL.includes(r.sizeGroup)).length:t.id==='ASN'?data.asn.length:t.id==='ASN_DELIVERED'?data.asnDelivered.length:merged.filter(r=>r.sizeGroup===t.id).length;
             return (
               <button key={t.id} onClick={()=>{setSizeTab(t.id);setSearch('');setAsnSearch('');setSortCol('b2b_totalDOC');setSortDir('asc');}}
                 style={{padding:'9px 18px',border:'none',cursor:'pointer',fontFamily:FONT,fontSize:13,fontWeight:600,borderRadius:'7px 7px 0 0',background:sizeTab===t.id?'rgba(255,255,255,0.06)':'transparent',color:sizeTab===t.id?t.color:MUTED,borderBottom:sizeTab===t.id?`2px solid ${t.color}`:'2px solid transparent',transition:'all 0.15s',display:'flex',alignItems:'center',gap:6}}>
